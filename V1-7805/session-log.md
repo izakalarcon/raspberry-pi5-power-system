@@ -91,3 +91,40 @@ When the adapter arrives, measure its no-load AC voltage with the multimeter bef
 - [ ] physical photos
 - [ ] git commit
 
+---
+
+# Session 2 - 2026-11-03 - Hardware: source and parts check
+
+**Revision:** V1 - 7805 linear supply
+**Phase:** Bench setup (nothing built or powered yet)
+
+## Goal
+
+Get the adapter output onto bare wires and check that the parts match the design, before any circuit is built.
+
+## What I did
+
+- Read the adapter label: Jameco ReliaPro ADU090150, 120 VAC 60 Hz in, 9 VAC 1500 mA out.
+- Cut the barrel plug off the adapter's output cable (adapter unplugged), split the two wires, and stripped about 6 to 8 mm from each.
+- Re-measured the no-load AC output on the bare wires: 10.1 VAC (earlier reading with the plug: 10.3 VAC).
+- Identified the parts: L7805CV (ST logo, date code 2510), 1N4007 diodes, 2200 uF 25 V capacitors, 30 x 34 x 12 mm TO-220 heatsink, and 10 W 10 ohm ceramic resistors.
+- Measured four of the 10 ohm resistors through alligator clips: 10.4, 10.3, 10.2, 10.2 ohm. The body marking is "10 W 10 ohm J" (+/-5%).
+
+## Not done yet
+
+- Meter lead/clip offset reading
+- Diode forward-drop check on the four 1N4007s
+- Capacitor polarity and voltage check
+- Replace the meter's 9 V battery (low-battery icon showing on the display)
+
+## Next action
+
+Replace the meter battery, measure the offset, test the diodes, then build adapter -> bridge and measure the DC output.
+
+## Saved
+
+- [x] adapter label photo
+- [x] adapter no-load reading photos
+- [x] parts photos
+- [ ] diode forward-drop readings
+- [ ] bridge stage measurements
