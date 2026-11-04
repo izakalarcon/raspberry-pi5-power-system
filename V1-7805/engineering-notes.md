@@ -108,17 +108,13 @@ The final diode drop works out to roughly 0.88 V per conducting diode from the p
 
 **What I learned:** A schematic can look basically identical while a different device model changes the numbers. I need to check the actual Value/model field, not just the diode symbol.
 
+---
+
 ## Entry 6 - 2026-10-08 - V1 - MEASUREMENT METHOD - SOLVED
 
-**What happened:** On Oct 7 I read the rail peak and valley with the LTspice
-cursor. A cursor only lands where I click, so it can miss the true high or low
-point by a small amount.
+**What happened:** On Oct 7 I read the rail peak and valley with the LTspice cursor. A cursor only lands where I click, so it can miss the true high or low point.
 
-**Fix:** I exported the waveform data from LTspice (File > Export data as text)
-and used a short Python script to take the true max and min over the steady-state window
-(last 0.1 s).
-
-**Result:**
+**Fix:** I exported the waveform data (File > Export data as text) and used a short Python script, written with AI assistance and reviewed by me line by line, to take the true max and min over the last 0.1 s.
 
 | Item | Cursor (Oct 7) | Script (Oct 8) |
 |---|---:|---:|
@@ -126,9 +122,63 @@ and used a short Python script to take the true max and min over the steady-stat
 | Rail valley | 9.540 V | 9.522 V |
 | Ripple | 1.427 Vpp | 1.456 Vpp |
 
-The cursor readings were off by about 0.01 to 0.02 V. That is small, but it
-shows hand-reading is not repeatable.
+The cursor readings were off by about 0.01 to 0.02 V. Small, but it shows hand-reading is not repeatable.
 
-**What I learned:** Use the full data when I can instead of reading values by
-eye. I plan to use the same approach on the Rigol scope data when I measure the
-real circuit. The script is in `analysis/`.
+**What I learned:** Use the full data when I can instead of reading values by eye. I plan to use the same approach on the Rigol scope data. The script is in `analysis/`.
+
+---
+
+## Entry 7 - 2026-11-03 - V1 - ASSUMPTION CHECK - OPEN
+
+**What I measured (MEASURED):** Adapter (Jameco ReliaPro ADU090150, rated 9 VAC at 1500 mA) with no load: 10.3 VAC on Oct 9 (through the barrel plug) and 10.1 VAC on Nov 3 (on the bare wires), meter on V~ 200.
+
+**Why it matters:** The 9 VAC rating applies at full load. Unloaded it reads about 12% higher. My earlier calculations assumed exactly 9 VAC.
+
+**Effect on the calculations (CALCULATED from 10.1 VAC, using 0.88 V per diode from the LTspice run):**
+
+```text
+V_peak        = 10.1 * sqrt(2)         = 14.28 V
+Rectified pk  = 14.28 - 2(0.88)        = 12.52 V
+Ripple (500 mA, 2200 uF)  = 0.5 / (2 * 60 * 0.0022) = 1.89 Vpp
+Rail valley   = 12.52 - 1.89           = 10.63 V    (margin above 7 V: 3.63 V)
+Avg rail      = 12.52 - 1.89/2         = 11.58 V
+Reg heat      = (11.58 - 5.0) * 0.5    = 3.29 W
+```
+
+The regulator heat estimate rises from 2.59 W to about 3.3 W. This is an upper bound, because the adapter voltage will drop under load.
+
+**Meter note:** The meter shows a low-battery icon, so readings are less trustworthy until the 9 V battery is replaced.
+
+**Next:** Measure the AC voltage again with a 500 mA load to see the sag, and keep the 7805 on a heatsink with temperature monitoring.
+
+**What I learned:** Check the real source voltage before trusting a rating.
+
+---
+
+## Entry 8 - 2026-11-03 - V1 - PARTS CHECK - OPEN
+
+**Parts confirmed from markings and listings:**
+
+| Part | Marking / listing |
+|---|---|
+| Regulator | L7805CV, ST logo, date code 2510 |
+| Diodes | 1N4007, 1 A, 1000 V (pack label) |
+| Filter capacitors | 2200 uF, 25 V, 13 x 20 mm (pack label) |
+| Heatsink | 30 x 34 x 12 mm, M3 hole, 12 g. The listing gives no thermal resistance. |
+| Load resistors | 10 W 10 ohm J (+/-5%), ceramic |
+| Ceramic capacitor kit | Includes 0.1 uF and 0.33 uF values |
+
+**Resistor measurements (MEASURED, through alligator clips, offset not yet subtracted):** 10.4, 10.3, 10.2, 10.2 ohm. All four are inside the +/-5% marking.
+
+**Open issue (heat):** At about 3.3 W the small heatsink may get very hot. Since the listing has no rating, I will measure it:
+
+```text
+P = (V_in - V_out) * I
+R_heatsink_to_air = (T_heatsink - T_room) / P
+```
+
+I will read the heatsink temperature with the IR thermometer at each load step and stop if it reaches about 80 C. The limit should be confirmed against the datasheet's junction temperature spec (page number to add).
+
+**Still to do:** meter offset reading, diode forward drops, capacitor polarity, L7805CV datasheet notes (pinout, ripple rejection, thermal resistance, recommended input/output capacitors, with page numbers).
+
+**What I learned:** A part's listing may not give the number I need, so I plan to measure it.
