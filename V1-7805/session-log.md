@@ -131,7 +131,7 @@ Replace the meter battery, measure the offset, test the diodes, then build adapt
 
 ---
 
-# Session 3 - [FILL IN - the real date(s) I did this work] — Bridge, capacitor, and oscilloscope setup
+# Session 3 - 2026-12-17 — Bridge, capacitor, and oscilloscope setup
 
 V1: 9 VAC adapter → bridge (4× 1N4007) → 2200 µF / 25 V capacitor → L7805CV → 5 V. The regulator is not built yet.
 
