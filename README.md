@@ -28,7 +28,7 @@ I also keep mistakes and failed attempts in the project instead of hiding them. 
 
 | Version | What I am doing | Status |
 |---|---|---|
-| **V1** | 9 VAC adapter → bridge rectifier → 2200 uF filter → 7805 regulator → 5 V output | Calculations and LTspice simulation done. Hardware build and measurements next. |
+| **V1** | 9 VAC adapter → bridge rectifier → 2200 uF filter → 7805 regulator → 5 V output | Bridge and capacitor built and measured with no load. Regulator and loaded ripple measurements next. |
 | **V2** | Characterize V1: ripple, load regulation, efficiency, heat, and real-vs-simulated behavior | Planned |
 | **V3** | Design, simulate, lay out, and test a higher-current buck converter PCB | Planned |
 | **V4** | Integrate the power system with the Raspberry Pi 5 and add power monitoring/data logging | Planned |
@@ -46,6 +46,10 @@ The later versions are still planned, not finished designs. I will update them a
 | Regulator temperature | Stay below thermal shutdown |
 
 ## V1 status
+
+Bridge and capacitor built and measured with no load. Regulator and loaded ripple measurements next.
+
+[Session log](V1-7805/session-log.md) · [Engineering notes](V1-7805/engineering-notes.md) · [Bench photos](V1-7805/photo-index.md)
 
 **As of 2026-10-07**
 
@@ -73,6 +77,8 @@ V1-7805/
 ├── engineering-notes.md
 ├── handwritten-notes-transcription.md
 ├── images/
+├── photos/
+├── photo-index.md
 └── source/
 ```
 

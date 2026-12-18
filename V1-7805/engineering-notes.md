@@ -182,3 +182,45 @@ I will read the heatsink temperature with the IR thermometer at each load step a
 **Still to do:** meter offset reading, diode forward drops, capacitor polarity, L7805CV datasheet notes (pinout, ripple rejection, thermal resistance, recommended input/output capacitors, with page numbers).
 
 **What I learned:** A part's listing may not give the number I need, so I plan to measure it.
+
+---
+
+## Entry 9 - [FILL IN - the real date(s) I did this work] - V1 - Unpowered bridge check found a D2 placement fault - SOLVED
+
+**MEASURED:** AC2 → DC+ was OL instead of conducting. After correcting D2 placement, the reading was 689 mV.
+
+Fault details: [FILL IN: backwards or wrong row].
+
+[Retest photo](photos/IMG_9834.jpeg)
+
+## Entry 10 - [FILL IN - the real date(s) I did this work] - V1 - Stage 1 DC reading discrepancy - OPEN
+
+**MEASURED:** 8.93 V DC.
+
+**CALCULATED:** 7.97 V DC; difference +12.0%.
+
+The smaller diode drop at microamp current compared with 0.88 V under the 500 mA **SIMULATED** condition is a likely contributor. It may not explain the whole gap. The ratio of 0.665 versus 0.637 suggests the waveform shape or meter averaging may also matter. I plan to check this on the scope.
+
+[Measured output](photos/IMG_9857.jpeg) · [Notebook prediction](photos/IMG_9F563DDD-97E3-4FCC-98A6-9D11939CD964.jpeg)
+
+## Entry 11 - [FILL IN - the real date(s) I did this work] - V1 - Capacitor no-load reading, charge and rebound - SOLVED
+
+**CALCULATED:** 13.1–13.9 V.
+
+**MEASURED:** 13.38 V rising to 13.42 V, within the predicted range. Before power-up: 2.57 V; after discharge through 10 Ω: 0 V; after removing the resistor: 0.26 V.
+
+The voltage recovery is consistent with dielectric absorption.
+
+[Settled voltage](photos/IMG_9872.jpeg) · [Discharge](photos/IMG_9873.jpeg) · [Recovery](photos/IMG_9874.jpeg)
+
+## Entry 12 - [FILL IN - the real date(s) I did this work] - V1 - 1779 mV DC− to DC+ diode-test reading - OPEN
+
+**MEASURED:** 1872 mV initially; 1779 mV after D2 correction.
+
+**CALCULATED:** Expected approximately 1.4 V. Exact cause remains unknown.
+
+[Retest photo](photos/IMG_9836.jpeg)
+
+### AI assistance
+
+Claude (AI) explained theory, guided the steps, and checked my predictions and readings. I did the measurements and calculations at the bench and I am responsible for the content.

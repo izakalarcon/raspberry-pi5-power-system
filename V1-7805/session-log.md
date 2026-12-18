@@ -128,3 +128,113 @@ Replace the meter battery, measure the offset, test the diodes, then build adapt
 - [x] parts photos
 - [ ] diode forward-drop readings
 - [ ] bridge stage measurements
+
+---
+
+# Session 3 - [FILL IN - the real date(s) I did this work] — Bridge, capacitor, and oscilloscope setup
+
+V1: 9 VAC adapter → bridge (4× 1N4007) → 2200 µF / 25 V capacitor → L7805CV → 5 V. The regulator is not built yet.
+
+### Bridge build
+
+| Node | Breadboard location |
+|---|---|
+| AC1 | Row 5 (a–e) |
+| AC2 | Row 15 (a–e) |
+| DC+ | Row 10 (a–e) |
+| DC− | Row 10 (f–j) |
+
+D1: 5a to 10a. D2: 10b to row 15. D3: 5e to 10f. D4: 10g to 15e.
+
+**MEASURED** — Single-diode checks: D1 702 mV forward, OL reverse. D2 649 mV forward on first placement. D3 and D4 about 700 mV each.
+
+**MEASURED** — Unpowered bridge checks (adapter unplugged):
+
+| Test | Red → black | Reading |
+|---|---|---|
+| 1 | AC1 → DC+ | 654 mV |
+| 2 | AC2 → DC+ | OL; 689 mV after D2 correction |
+| 3 | DC− → AC1 | 704 mV |
+| 4 | DC− → AC2 | 700 mV |
+| 5 | AC1 → AC2 | OL |
+| 6 | DC− → DC+ | 1872 mV; 1779 mV after D2 correction |
+| 7 | AC2 → AC1 | OL |
+| 8 | DC+ → DC− | OL |
+
+I found that D2 was misplaced during test 2. Fault details: [FILL IN: backwards or wrong row]. I corrected it and repeated the checks. The 1779 mV reading remains unexplained (expected about 1.4 V).
+
+![Bridge diode check after correction](photos/IMG_9834.jpeg)
+
+### Stage 1 — DC output, no capacitor
+
+Adapter wires at 5c and 15c.
+
+**MEASURED:** Continuity 0.2–0.3 Ω; approximately 10 VAC at the bridge input. First DC attempt read 0 V, possibly due to wrong probe placement (not confirmed). After correcting the clips, I measured **8.93 V DC**.
+
+**CALCULATED:** (2/π) × 12.52 V = 7.97 V. Difference: +12.0%.
+
+The diode drop at microamp current is likely smaller than the 0.88 V taken from the 500 mA **SIMULATED** condition. This may not explain the whole difference: 8.93/13.42 = 0.665 versus 0.637 for a perfect sine. Waveform shape or meter averaging may also matter. I plan to check this on the scope.
+
+![Unfiltered bridge output](photos/IMG_9857.jpeg)
+
+### Stage 2A — Capacitor, no load
+
+I added the 2200 µF, 25 V capacitor at 20e (+) and 20f (−), with the negative stripe on the short lead. Jumpers: 10d → 20d (DC+), 10j → 20j (DC−).
+
+**MEASURED:** Pre-power continuity 0.4 Ω and 0.4 Ω; DC+ to DC− = OL.
+
+**CALCULATED:** V_cap = V_rms × √2 − 2V_F. With 10.0–10.1 V and assumed V_F = 0.2–0.5 V, I predicted 13.1–13.9 V.
+
+| Condition | MEASURED voltage |
+|---|---|
+| Before test | 2.57 V |
+| Initial powered reading | 13.38 V |
+| Settled | 13.42 V |
+| After discharge through 10 Ω | 0 V |
+| After removing resistor | 0.26 V |
+
+The settled voltage is inside the predicted range. The recovered voltage is consistent with dielectric absorption.
+
+![Installed capacitor](photos/IMG_9864.jpeg)
+![Measured 13.42 V](photos/IMG_9872.jpeg)
+![Discharge](photos/IMG_9873.jpeg)
+![Voltage recovery](photos/IMG_9874.jpeg)
+![Notebook predictions](photos/IMG_C6A061D7-B519-4F6B-984E-9B94E0FBA232.jpeg)
+
+### Stage 2B — Oscilloscope setup
+
+Rigol DS1054Z. First I saw noise because the tip was not on the compensation terminal. After fixing that, I obtained a clean square wave. Vpp and frequency not recorded.
+
+**MEASURED:** Preliminary ground resistance check, 200 kΩ range, adapter unplugged and scope plugged in: ground clip to wire A and to wire B both OL. Designated scope ground: DC−. This unpowered resistance check alone does not establish safe isolation.
+
+![Scope compensation waveform](photos/IMG_9881.jpeg)
+
+### Load prepared, not powered
+
+Two 10 Ω, 10 W ceramic resistors in series.
+
+**MEASURED:** 20.7 Ω raw.
+
+**CALCULATED:** Approximately 20.4 Ω after subtracting the 0.2–0.3 Ω clip offset.
+
+![Load assembly](photos/IMG_9887.jpeg)
+
+### Open items
+
+- [ ] 1779 mV diode-test reading.
+- [ ] Average/peak ratio 0.665 vs 0.637.
+- [ ] Real wall and adapter voltage.
+- [ ] D2 fault details.
+- [ ] Scope compensation Vpp and frequency.
+- [ ] Loaded ripple at about 0.55 A (ΔV = I/(2fC)).
+- [ ] Datasheet notes with page numbers.
+- [ ] Next: scope on the capacitor with the 20.4 Ω load.
+- [ ] Regulator build.
+
+### Photo documentation
+
+[Full photo index (54 bench photographs)](photo-index.md).
+
+### AI assistance
+
+Claude (AI) explained theory, guided the steps, and checked my predictions and readings. I did the measurements and calculations at the bench and I am responsible for the content.
