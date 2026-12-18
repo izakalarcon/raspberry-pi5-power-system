@@ -116,7 +116,7 @@ The datasheet notes are unfinished: pinout, dropout, ripple rejection, thermal r
 
 Before turning anything on, I tested the bridge with the meter in diode mode. AC2 to DC+ showed OL when I expected it to conduct. I corrected D2's placement and got **MEASURED** 689 mV on the retest.
 
-The check caught the problem before I powered the circuit. Exact placement mistake: [FILL IN: backwards or wrong row].
+The check caught the problem before I powered the circuit. Exact placement mistake: wrong row
 
 [Retest photo](photos/IMG_9834.jpeg)
 
