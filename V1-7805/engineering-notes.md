@@ -2,7 +2,11 @@
 
 Short notes for decisions, mistakes, and fixes that were actually important.
 
-## Entry 1 - 2026-10-07 - V1 - DECISION - SOLVED
+Entries retain their original numbering and measurements. Related investigations are grouped by purpose rather than by date; the [session log](session-log.md) keeps the chronological record.
+
+## Design and measurement decisions
+
+### Entry 1 - 2026-10-07 - V1 - DECISION - SOLVED
 
 **Decision:** Use a 2200 uF / 25 V filter capacitor.
 
@@ -26,7 +30,37 @@ The 25 V capacitor rating is comfortably above the nominal rectified peak. I am 
 
 ---
 
-## Entry 2 - 2026-10-07 - V1 - FAILURE - SOLVED
+### Entry 6 - 2026-10-08 - V1 - MEASUREMENT METHOD - SOLVED
+
+**What happened:** On Oct 7 I read the rail peak and valley with the LTspice cursor. A cursor only lands where I click, so it can miss the true high or low point.
+
+**Fix:** I exported the waveform data (File > Export data as text) and used a short Python script, written with AI assistance and reviewed by me line by line, to take the true max and min over the last 0.1 s.
+
+| Item | Cursor (Oct 7) | Script (Oct 8) |
+|---|---:|---:|
+| Rail peak | 10.967 V | 10.978 V |
+| Rail valley | 9.540 V | 9.522 V |
+| Ripple | 1.427 Vpp | 1.456 Vpp |
+
+The cursor readings were off by about 0.01 to 0.02 V. Small, but it shows hand-reading is not repeatable.
+
+**What I learned:** Use the full data when I can instead of reading values by eye. I plan to use the same approach on the Rigol scope data. The script is in `analysis/`.
+
+---
+
+### Entry 11 - 2026-12-17 - V1 - Capacitor no-load reading, charge and rebound - SOLVED
+
+**CALCULATED:** 13.1–13.9 V.
+
+**MEASURED:** 13.38 V rising to 13.42 V, within the predicted range. Before power-up: 2.57 V; after discharge through 10 Ω: 0 V; after removing the resistor: 0.26 V.
+
+The voltage recovery is consistent with dielectric absorption.
+
+[Settled voltage](photos/IMG_9872.jpeg) · [Discharge](photos/IMG_9873.jpeg) · [Recovery](photos/IMG_9874.jpeg)
+
+## Solved troubleshooting
+
+### Entry 2 - 2026-10-07 - V1 - FAILURE - SOLVED
 
 **What happened:** I searched `7805` in LTspice and picked `LTC7805` thinking it was the regulator I needed.
 
@@ -47,7 +81,7 @@ The model gave a smaller VBE at this operating point, so the output was too high
 
 ---
 
-## Entry 3 - 2026-10-07 - V1 - FAILURE - SOLVED
+### Entry 3 - 2026-10-07 - V1 - FAILURE - SOLVED
 
 **What happened:** LTspice gave me `This model has multiple definitions` after I pasted my own 1N4007 model line.
 
@@ -59,24 +93,7 @@ The model gave a smaller VBE at this operating point, so the output was too high
 
 ---
 
-## Entry 4 - 2026-10-07 - V1 - LIMITATION - OPEN
-
-The 2N3055 stand-in is only there so I can keep learning and simulating the front end. It is not a real 7805 model.
-
-It does not have the 7805's real control circuit, dropout behavior, ripple rejection, current limiting, or thermal behavior.
-
-**Plan:** Use the actual L7805CV datasheet for the real design predictions, then prove the important stuff on the physical circuit with the scope and meter.
-
-Things I still want to compare later:
-
-- real 7805 ripple/output behavior
-- actual dropout margin
-- actual 1N4007 forward drop vs the roughly 0.88 V implied by the final simulation
-- regulator temperature under load
-
----
-
-## Entry 5 - 2026-10-07 - V1 - FAILURE / MODEL CHECK - SOLVED
+### Entry 5 - 2026-10-07 - V1 - FAILURE / MODEL CHECK - SOLVED
 
 **What happened:** My earlier LTspice screenshots were from the default/generic diode setup even though I intended to be using 1N4007s.
 
@@ -110,25 +127,34 @@ The final diode drop works out to roughly 0.88 V per conducting diode from the p
 
 ---
 
-## Entry 6 - 2026-10-08 - V1 - MEASUREMENT METHOD - SOLVED
+### Entry 9 - 2026-12-17 - V1 - Unpowered bridge check found a D2 placement fault - SOLVED
 
-**What happened:** On Oct 7 I read the rail peak and valley with the LTspice cursor. A cursor only lands where I click, so it can miss the true high or low point.
+**MEASURED:** AC2 → DC+ was OL instead of conducting. After correcting D2 placement, the reading was 689 mV.
 
-**Fix:** I exported the waveform data (File > Export data as text) and used a short Python script, written with AI assistance and reviewed by me line by line, to take the true max and min over the last 0.1 s.
+Fault details: [FILL IN: backwards or wrong row].
 
-| Item | Cursor (Oct 7) | Script (Oct 8) |
-|---|---:|---:|
-| Rail peak | 10.967 V | 10.978 V |
-| Rail valley | 9.540 V | 9.522 V |
-| Ripple | 1.427 Vpp | 1.456 Vpp |
+[Retest photo](photos/IMG_9834.jpeg)
 
-The cursor readings were off by about 0.01 to 0.02 V. Small, but it shows hand-reading is not repeatable.
+## Open investigations and limitations
 
-**What I learned:** Use the full data when I can instead of reading values by eye. I plan to use the same approach on the Rigol scope data. The script is in `analysis/`.
+### Entry 4 - 2026-10-07 - V1 - LIMITATION - OPEN
+
+The 2N3055 stand-in is only there so I can keep learning and simulating the front end. It is not a real 7805 model.
+
+It does not have the 7805's real control circuit, dropout behavior, ripple rejection, current limiting, or thermal behavior.
+
+**Plan:** Use the actual L7805CV datasheet for the real design predictions, then prove the important stuff on the physical circuit with the scope and meter.
+
+Things I still want to compare later:
+
+- real 7805 ripple/output behavior
+- actual dropout margin
+- actual 1N4007 forward drop vs the roughly 0.88 V implied by the final simulation
+- regulator temperature under load
 
 ---
 
-## Entry 7 - 2026-11-03 - V1 - ASSUMPTION CHECK - OPEN
+### Entry 7 - 2026-11-03 - V1 - ASSUMPTION CHECK - OPEN
 
 **What I measured (MEASURED):** Adapter (Jameco ReliaPro ADU090150, rated 9 VAC at 1500 mA) with no load: 10.3 VAC on Oct 9 (through the barrel plug) and 10.1 VAC on Nov 3 (on the bare wires), meter on V~ 200.
 
@@ -155,7 +181,7 @@ The regulator heat estimate rises from 2.59 W to about 3.3 W. This is an upper b
 
 ---
 
-## Entry 8 - 2026-11-03 - V1 - PARTS CHECK - OPEN
+### Entry 8 - 2026-11-03 - V1 - PARTS CHECK - OPEN
 
 **Parts confirmed from markings and listings:**
 
@@ -185,15 +211,7 @@ I will read the heatsink temperature with the IR thermometer at each load step a
 
 ---
 
-## Entry 9 - [FILL IN - the real date(s) I did this work] - V1 - Unpowered bridge check found a D2 placement fault - SOLVED
-
-**MEASURED:** AC2 → DC+ was OL instead of conducting. After correcting D2 placement, the reading was 689 mV.
-
-Fault details: [FILL IN: backwards or wrong row].
-
-[Retest photo](photos/IMG_9834.jpeg)
-
-## Entry 10 - [FILL IN - the real date(s) I did this work] - V1 - Stage 1 DC reading discrepancy - OPEN
+### Entry 10 - 2026-12-17 - V1 - Stage 1 DC reading discrepancy - OPEN
 
 **MEASURED:** 8.93 V DC.
 
@@ -203,17 +221,9 @@ The smaller diode drop at microamp current compared with 0.88 V under the 500 mA
 
 [Measured output](photos/IMG_9857.jpeg) · [Notebook prediction](photos/IMG_9F563DDD-97E3-4FCC-98A6-9D11939CD964.jpeg)
 
-## Entry 11 - [FILL IN - the real date(s) I did this work] - V1 - Capacitor no-load reading, charge and rebound - SOLVED
+---
 
-**CALCULATED:** 13.1–13.9 V.
-
-**MEASURED:** 13.38 V rising to 13.42 V, within the predicted range. Before power-up: 2.57 V; after discharge through 10 Ω: 0 V; after removing the resistor: 0.26 V.
-
-The voltage recovery is consistent with dielectric absorption.
-
-[Settled voltage](photos/IMG_9872.jpeg) · [Discharge](photos/IMG_9873.jpeg) · [Recovery](photos/IMG_9874.jpeg)
-
-## Entry 12 - [FILL IN - the real date(s) I did this work] - V1 - 1779 mV DC− to DC+ diode-test reading - OPEN
+### Entry 12 - 2026-12-17 - V1 - 1779 mV DC− to DC+ diode-test reading - OPEN
 
 **MEASURED:** 1872 mV initially; 1779 mV after D2 correction.
 
@@ -221,6 +231,7 @@ The voltage recovery is consistent with dielectric absorption.
 
 [Retest photo](photos/IMG_9836.jpeg)
 
-### AI assistance
-
+## AI assistance
 Claude (AI) explained theory, guided the steps, and checked my predictions and readings. I did the measurements and calculations at the bench and I am responsible for the content.
+
+ChatGPT assisted with repository organization and formatting.

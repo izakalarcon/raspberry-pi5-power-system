@@ -1,6 +1,8 @@
-# Bench photo index
+# Bench photographs — 2026-12-17
 
-54 bench photographs in build-log order. Three additional photographs are retained in the private archive.
+54 bench photographs, organized by test stage. Three additional photographs are retained in the private archive.
+
+## Bridge construction and single-diode checks
 
 - Hand-drawn bridge schematic and the current path for each AC half-cycle. [IMG_E813FF5C-643E-42ED-87D0-D6911CF9770B.jpeg](photos/IMG_E813FF5C-643E-42ED-87D0-D6911CF9770B.jpeg)
 - Forward-bias test showing the voltage drop across a 1N4007. [IMG_9801.jpeg](photos/IMG_9801.jpeg)
@@ -14,6 +16,9 @@
 - Reverse-bias test with the red clip at E5. [IMG_9812.jpeg](photos/IMG_9812.jpeg)
 - Forward-bias test with the red clip at G10. [IMG_9813.jpeg](photos/IMG_9813.jpeg)
 - Reverse-bias test with the red clip at E15. [IMG_9814.jpeg](photos/IMG_9814.jpeg)
+
+## Unpowered bridge checks and D2 correction
+
 - Test 1 on the AC1-to-DC+ path before moving D2. [IMG_9827.jpeg](photos/IMG_9827.jpeg)
 - Test 2 with D2 at B5 and an open reading from AC2 to DC+. [IMG_9828.jpeg](photos/IMG_9828.jpeg)
 - Test 5 between the AC inputs before moving D2. [IMG_9831.jpeg](photos/IMG_9831.jpeg)
@@ -24,6 +29,9 @@
 - Test 7 with red at AC2 and COM at AC1. [IMG_9839.jpeg](photos/IMG_9839.jpeg)
 - Test 8 with red at DC+ and COM at DC−. [IMG_9840.jpeg](photos/IMG_9840.jpeg)
 - Notebook predictions and open readings for tests 7 and 8. [IMG_9842.jpeg](photos/IMG_9842.jpeg)
+
+## Stage 1 — first power-up and unfiltered DC
+
 - Close-up of the AC adapter leads at the unpowered bridge. [IMG_9843.jpeg](photos/IMG_9843.jpeg)
 - Clip positions before turning on the meter. [IMG_9844.jpeg](photos/IMG_9844.jpeg)
 - Meter at 0.2 Ω on the 200 Ω range. [IMG_9846.jpeg](photos/IMG_9846.jpeg)
@@ -37,6 +45,9 @@
 - Bridge output reading before plugging in the adapter. [IMG_9856.jpeg](photos/IMG_9856.jpeg)
 - Unfiltered bridge output reading after plugging in the adapter. [IMG_9857.jpeg](photos/IMG_9857.jpeg)
 - Handwritten prediction, comparison with the measurement, and open questions. [IMG_9F563DDD-97E3-4FCC-98A6-9D11939CD964.jpeg](photos/IMG_9F563DDD-97E3-4FCC-98A6-9D11939CD964.jpeg)
+
+## Stage 2A — capacitor installation and no-load measurements
+
 - Package marked 2,200 µF, 25 V. [IMG_9859.jpeg](photos/IMG_9859.jpeg)
 - Capacitor body and untrimmed leads. [IMG_9860.jpeg](photos/IMG_9860.jpeg)
 - Capacitance, voltage rating, and minus stripe on the sleeve. [IMG_9861.jpeg](photos/IMG_9861.jpeg)
@@ -50,8 +61,11 @@
 - Discharge resistor connected and meter at 0.00 V. [IMG_9873.jpeg](photos/IMG_9873.jpeg)
 - Voltage recovery to 0.26 V after removing the resistor. [IMG_9874.jpeg](photos/IMG_9874.jpeg)
 - Handwritten Stage 2 predictions, measured results and open questions. [IMG_C6A061D7-B519-4F6B-984E-9B94E0FBA232.jpeg](photos/IMG_C6A061D7-B519-4F6B-984E-9B94E0FBA232.jpeg)
-- [IMG_9877.jpeg](photos/IMG_9877.jpeg)
-- [IMG_9876.jpeg](photos/IMG_9876.jpeg)
-- [IMG_9881.jpeg](photos/IMG_9881.jpeg)
+
+## Scope setup and load preparation
+
+- Initial scope screen showing noise before proper compensation connection. [IMG_9877.jpeg](photos/IMG_9877.jpeg)
+- Scope probe compensation terminal close-up. [IMG_9876.jpeg](photos/IMG_9876.jpeg)
+- Square wave after connecting probe tip to the compensation terminal. [IMG_9881.jpeg](photos/IMG_9881.jpeg)
 - Wire A and wire B resistance-check photos: [IMG_9882.jpeg](photos/IMG_9882.jpeg), [IMG_9884.jpeg](photos/IMG_9884.jpeg).
 - Series resistor load wiring and 20.7 Ω reading. [IMG_9887.jpeg](photos/IMG_9887.jpeg)

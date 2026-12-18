@@ -1,4 +1,4 @@
-> **Note:** The handwritten pages show the work exactly as I did it during the session. Some of the LTspice numbers in the notebook are from the earlier default-diode run. The final explicit `1N4007` results are in `README.md`, `session-log.md`, and the final screenshots.
+> **Note:** The handwritten pages show the work exactly as I did it during the session. Some of the LTspice numbers in the notebook are from the earlier default-diode run. The final explicit `1N4007` results are in the [simulation write-up](../simulation/README.md), [session log](../session-log.md), and final screenshots.
 
 # Typed Version of My Handwritten Notes
 
@@ -48,7 +48,7 @@ Vrect_peak ~= 12.73 - 1.6
            ~= 11.13 V
 ```
 
-![Bridge rectifier](images/02_bridge_rectifier_ltspice.png)
+![Bridge rectifier](../simulation/screenshots/02_bridge_rectifier_ltspice.png)
 
 ## 3. Capacitor and ripple
 
@@ -143,9 +143,9 @@ Comparison:
 | Rail valley | 9.23 V | 9.626 V | +4.3% |
 | Ripple | 1.89 Vpp | 1.443 Vpp | -24% |
 
-![Rectifier/filter circuit](images/03_rectifier_filter_ltspice.png)
+![Rectifier/filter circuit](../simulation/screenshots/03_rectifier_filter_ltspice.png)
 
-![Rail ripple](images/04_unregulated_rail_ripple.png)
+![Rail ripple](../simulation/screenshots/04_unregulated_rail_ripple.png)
 
 The ripple was the biggest difference. My current explanation is that the simple equation does not model the exact conduction interval. In LTspice the source catches back up to the capacitor and the diodes start conducting again before a full 8.33 ms half-cycle passes.
 
@@ -178,7 +178,7 @@ I searched `7805` in LTspice and got `LTC7805`. I originally thought that was th
 
 So I used a 2N3055 emitter follower as a temporary stand-in.
 
-![2N3055 selection](images/08_2n3055_selection.png)
+![2N3055 selection](../simulation/screenshots/08_2n3055_selection.png)
 
 My first thought was:
 
@@ -225,9 +225,9 @@ P ~= (Vin(avg) - Vout) * I
 
 My hand estimate was about 2.59 W.
 
-![Final schematic](images/11_final_regulated_schematic.png)
+![Earlier default-diode schematic](../simulation/screenshots/11_DEFAULT_DIODE_regulated_schematic.png)
 
-![Vout](images/13_regulated_output_waveform.png)
+![Earlier default-diode Vout](../simulation/screenshots/13_DEFAULT_DIODE_regulated_output_waveform.png)
 
 ## 10. Important limitation
 
