@@ -1,4 +1,4 @@
-> **Note:** The handwritten pages show the work exactly as I did it during the session. Some of the LTspice numbers in the notebook are from the earlier default-diode run. The final explicit `1N4007` results are in the [simulation write-up](../simulation/README.md), [session log](../session-log.md), and final screenshots.
+> **Note:** The handwritten pages show the work exactly as I did it during the session. Some of the LTspice numbers in the notebook are from the earlier default-diode run. The final explicit `1N4007` results are in the [V0 section of the session log](../session-log.md#v0-research-and-simulation) and final screenshots.
 
 # Typed Version of My Handwritten Notes
 

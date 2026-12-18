@@ -18,7 +18,7 @@ These simulation values were extracted from the full waveform, not read from cur
 
 ![LTspice waveform analyzed with Python](analysis/ripple_plot_simple.png)
 
-[Simulation write-up](simulation/README.md) · [Python script and raw export](analysis/README.md)
+[V0 simulation in the session log](session-log.md#v0-research-and-simulation) · [Python script and raw export](analysis/README.md)
 
 ## 2. Adapter and parts (2026-11-03)
 

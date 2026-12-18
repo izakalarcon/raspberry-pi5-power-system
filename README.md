@@ -26,6 +26,7 @@ I work through requirements, hand calculations, LTspice simulation, hardware, me
 
 | Version | Goal | Status |
 |---|---|---|
+| V0 | Research, hand calculations and initial LTspice / Python analysis | Complete (initial design phase) |
 | V1 | Build and test a 7805 linear supply | In progress |
 | V2 | Characterize ripple, load regulation, efficiency and heat | Planned |
 | V3 | Design and test a higher-current buck converter PCB | Planned |
@@ -35,10 +36,10 @@ The V1 supply is a learning platform, not the final Raspberry Pi 5 power supply.
 
 ## Documentation
 
-- [Session log](V1-7805/session-log.md) — my chronological build journal, including mistakes and observations.
+- [Session log](V1-7805/session-log.md) — my chronological journal from V0 research and simulation through V1 hardware, including mistakes and observations.
 - [Engineering notes](V1-7805/engineering-notes.md) — design decisions, troubleshooting and open questions.
 - [Test results](V1-7805/test-results.md) — CALCULATED, SIMULATED and MEASURED values, with test conditions.
-- [LTspice simulation](V1-7805/simulation/README.md) — initial calculations, schematic and results.
+- [LTspice files](V1-7805/simulation/) — schematic and simulation screenshots.
 - [Python analysis](V1-7805/analysis/README.md) — waveform data extraction and plotting.
 - [Bench photos](V1-7805/photo-index.md) — photographs grouped by test stage.
 - [Notebook transcription](V1-7805/notebook/handwritten-notes.md) — original learning notes.

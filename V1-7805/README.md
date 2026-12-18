@@ -79,10 +79,10 @@ The simulated output used a 2N3055 emitter-follower stand-in. It does not verify
 
 ## Documentation
 
-- [Session log](session-log.md) — chronological journal
+- [Session log](session-log.md) — V0 calculations and simulation through V1 bench work
 - [Engineering notes](engineering-notes.md) — decisions and investigations
 - [Test results](test-results.md) — measurements and predictions
-- [Simulation and design calculations](simulation/README.md) · [LTspice schematic](simulation/V1_front_end.asc)
+- [LTspice schematic](simulation/V1_front_end.asc) · [Simulation screenshots](simulation/screenshots/)
 - [Python analysis](analysis/README.md)
 - [Bench photographs](photo-index.md)
 - [Original handwritten notebook](notebook/handwritten-notes-original.pdf) · [Transcription](notebook/handwritten-notes.md)
