@@ -65,7 +65,7 @@ These are design targets, not verified results.
 
 The first result differs by +12.0%; the cause is still under investigation. The capacitor voltage is within the calculated range. See [test results](test-results.md) for conditions and the separate simulation results.
 
-![Bench setup with filter capacitor](photos/IMG_9864.jpeg)
+<a href="photos/IMG_9864.jpeg"><img src="photos/presentation/IMG_9864.jpeg" alt="Bench setup with filter capacitor" width="550"></a>
 
 ## Next session
 

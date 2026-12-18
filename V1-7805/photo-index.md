@@ -1,6 +1,6 @@
 # Bench photographs — 2026-12-17
 
-54 bench photographs, organized by test stage. Three additional photographs are retained in the private archive.
+54 original published bench photographs, organized by test stage. Selected display copies in `photos/presentation/` are cropped for framing only; the links below lead to the full originals. Three additional photographs are retained in the private archive.
 
 ## Bridge construction and single-diode checks
 

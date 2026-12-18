@@ -20,7 +20,7 @@ I work through requirements, hand calculations, LTspice simulation, hardware, me
 
 [View V1 design and test plan](V1-7805/README.md) · [All test results](V1-7805/test-results.md)
 
-![Bridge and filter capacitor on the bench, measured at 13.42 V](V1-7805/photos/IMG_9872.jpeg)
+<a href="V1-7805/photos/IMG_9872.jpeg"><img src="V1-7805/photos/presentation/IMG_9872.jpeg" alt="Bridge and filter capacitor on the bench, measured at 13.42 V" width="600"></a>
 
 ## Project roadmap
 

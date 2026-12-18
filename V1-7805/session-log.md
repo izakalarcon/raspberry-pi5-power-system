@@ -289,6 +289,8 @@ Replace the meter battery, measure the offset, test the diodes, then build adapt
 
 ### Session 3 - 2026-12-17 — Bridge, capacitor, and oscilloscope setup
 
+Bench photos are cropped for presentation where useful. Click any displayed bench photo to see the full original.
+
 V1: 9 VAC adapter → bridge (4× 1N4007) → 2200 µF / 25 V capacitor → L7805CV → 5 V. The regulator is not built yet.
 
 #### Bridge build
@@ -319,7 +321,7 @@ D1: 5a to 10a. D2: 10b to row 15. D3: 5e to 10f. D4: 10g to 15e.
 
 I found that D2 was misplaced during test 2. Fault details: [FILL IN: backwards or wrong row]. I corrected it and repeated the checks. The 1779 mV reading remains unexplained (expected about 1.4 V).
 
-![Bridge diode check after correction](photos/IMG_9834.jpeg)
+<a href="photos/IMG_9834.jpeg"><img src="photos/presentation/IMG_9834.jpeg" alt="Bridge diode check after correction" width="550"></a>
 
 #### Stage 1 — DC output, no capacitor
 
@@ -331,7 +333,7 @@ Adapter wires at 5c and 15c.
 
 The diode drop at microamp current is likely smaller than the 0.88 V taken from the 500 mA **SIMULATED** condition. This may not explain the whole difference: 8.93/13.42 = 0.665 versus 0.637 for a perfect sine. Waveform shape or meter averaging may also matter. I plan to check this on the scope.
 
-![Unfiltered bridge output](photos/IMG_9857.jpeg)
+<a href="photos/IMG_9857.jpeg"><img src="photos/presentation/IMG_9857.jpeg" alt="Unfiltered bridge output" width="550"></a>
 
 #### Stage 2A — Capacitor, no load
 
@@ -351,11 +353,11 @@ I added the 2200 µF, 25 V capacitor at 20e (+) and 20f (−), with the negative
 
 The settled voltage is inside the predicted range. The recovered voltage is consistent with dielectric absorption.
 
-![Installed capacitor](photos/IMG_9864.jpeg)
-![Measured 13.42 V](photos/IMG_9872.jpeg)
-![Discharge](photos/IMG_9873.jpeg)
-![Voltage recovery](photos/IMG_9874.jpeg)
-![Notebook predictions](photos/IMG_C6A061D7-B519-4F6B-984E-9B94E0FBA232.jpeg)
+<a href="photos/IMG_9864.jpeg"><img src="photos/presentation/IMG_9864.jpeg" alt="Installed capacitor" width="550"></a>
+<a href="photos/IMG_9872.jpeg"><img src="photos/presentation/IMG_9872.jpeg" alt="Measured 13.42 V" width="550"></a>
+<a href="photos/IMG_9873.jpeg"><img src="photos/presentation/IMG_9873.jpeg" alt="Discharge" width="550"></a>
+<a href="photos/IMG_9874.jpeg"><img src="photos/presentation/IMG_9874.jpeg" alt="Voltage recovery" width="550"></a>
+<a href="photos/IMG_C6A061D7-B519-4F6B-984E-9B94E0FBA232.jpeg"><img src="photos/IMG_C6A061D7-B519-4F6B-984E-9B94E0FBA232.jpeg" alt="Notebook predictions" width="550"></a>
 
 #### Stage 2B — Oscilloscope setup
 
@@ -363,7 +365,7 @@ Rigol DS1054Z. First I saw noise because the tip was not on the compensation ter
 
 **MEASURED:** Preliminary ground resistance check, 200 kΩ range, adapter unplugged and scope plugged in: ground clip to wire A and to wire B both OL. Designated scope ground: DC−. This unpowered resistance check alone does not establish safe isolation.
 
-![Scope compensation waveform](photos/IMG_9881.jpeg)
+<a href="photos/IMG_9881.jpeg"><img src="photos/presentation/IMG_9881.jpeg" alt="Scope compensation waveform" width="550"></a>
 
 #### Load prepared, not powered
 
@@ -373,7 +375,7 @@ Two 10 Ω, 10 W ceramic resistors in series.
 
 **CALCULATED:** Approximately 20.4 Ω after subtracting the 0.2–0.3 Ω clip offset.
 
-![Load assembly](photos/IMG_9887.jpeg)
+<a href="photos/IMG_9887.jpeg"><img src="photos/presentation/IMG_9887.jpeg" alt="Load assembly" width="550"></a>
 
 #### Open items
 
