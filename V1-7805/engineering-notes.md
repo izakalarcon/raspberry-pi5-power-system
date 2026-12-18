@@ -148,8 +148,3 @@ The other bridge checks helped me find the D2 mistake, but I still don't underst
 
 [Retest photo](photos/IMG_9836.jpeg)
 
-## AI assistance
-
-Claude (AI) explained theory, guided the steps, and checked my predictions and readings. I did the measurements and calculations at the bench and I am responsible for the content.
-
-ChatGPT assisted with repository organization and rewriting these notes from my recorded work.
