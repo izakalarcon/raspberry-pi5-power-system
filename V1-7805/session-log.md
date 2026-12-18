@@ -392,7 +392,3 @@ Two 10 Ω, 10 W ceramic resistors in series.
 #### Photo documentation
 
 [Full photo index (54 bench photographs)](photo-index.md).
-
-#### AI assistance
-
-Claude (AI) explained theory, guided the steps, and checked my predictions and readings. I did the measurements and calculations at the bench and I am responsible for the content.
